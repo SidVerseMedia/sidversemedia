@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SidVerseMedia — Software, Web & Ebook Craft</title>
+<meta name="description" content="SidVerseMedia builds websites, software, and ebooks — from first line of code to final published page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12131a;
+    --ink-soft:#1c1e28;
+    --paper:#f6f1e7;
+    --paper-dim:#ece4d4;
+    --gold:#c9a227;
+    --gold-bright:#e0bb3f;
+    --teal:#1b4b4a;
+    --teal-bright:#2c6f6d;
+    --slate:#8b8d98;
+    --white:#ffffff;
+    --line: rgba(246,241,231,0.14);
+    --line-dark: rgba(18,19,26,0.12);
+    --radius: 2px;
+    --display: "Fraunces", serif;
+    --body: "Inter", sans-serif;
+    --mono: "JetBrains Mono", monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  h1,h2,h3,h4{font-family:var(--display); font-weight:600; letter-spacing:-0.01em; line-height:1.08;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--gold); display:flex; align-items:center; gap:10px; margin-bottom:18px;
+  }
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--gold);}
+
+  /* the spine motif — signature recurring divider, stitched binding dots */
+  .spine{
+    position:relative; height:64px; display:flex; align-items:center; justify-content:center;
+  }
+  .spine::before{
+    content:""; position:absolute; left:50%; top:0; bottom:0; width:1px;
+    background:repeating-linear-gradient(to bottom, var(--gold) 0 6px, transparent 6px 14px);
+    opacity:0.55;
+  }
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(18,19,26,0.88); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex; align-items:center; justify-content:space-between; padding:20px 32px; max-width:1180px; margin:0 auto;}
+  .logo{font-family:var(--display); font-size:20px; font-weight:600; letter-spacing:-0.01em;}
+  .logo span{color:var(--gold);}
+  .nav-links{display:flex; gap:36px; font-size:14px;}
+  .nav-links a{opacity:0.82; transition:opacity 0.2s;}
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{
+    font-family:var(--mono); font-size:13px; padding:10px 20px; border:1px solid var(--gold);
+    color:var(--gold); border-radius:var(--radius); transition:all 0.2s; white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--gold); color:var(--ink);}
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .burger span{width:24px; height:2px; background:var(--paper);}
+  .mobile-menu{display:none; flex-direction:column; gap:0; border-top:1px solid var(--line);}
+  .mobile-menu a{padding:16px 32px; border-bottom:1px solid var(--line); font-size:15px;}
+  @media (max-width:860px){
+    .nav-links, .nav-cta.desktop-only{display:none;}
+    .burger{display:flex;}
+    .mobile-menu.open{display:flex;}
+  }
+
+  /* HERO */
+  .hero{
+    padding:100px 0 70px; position:relative; overflow:hidden;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 1fr; gap:60px; align-items:center;
+  }
+  .hero h1{font-size:clamp(38px,5vw,64px);}
+  .hero h1 em{font-style:italic; color:var(--gold); font-weight:500;}
+  .hero p.lede{font-size:18px; color:var(--slate); max-width:46ch; margin:24px 0 34px;}
+  .hero-cta-row{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:13px; letter-spacing:0.02em; padding:14px 28px;
+    border-radius:var(--radius); transition:all 0.2s; display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary{background:var(--gold); color:var(--ink); font-weight:500;}
+  .btn-primary:hover{background:var(--gold-bright); transform:translateY(-1px);}
+  .btn-ghost{border:1px solid var(--line); color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold);}
+
+  /* the terminal/manuscript signature panel */
+  .dual-panel{
+    background:var(--ink-soft); border:1px solid var(--line); border-radius:6px; overflow:hidden;
+  }
+  .dual-tabs{display:flex; border-bottom:1px solid var(--line);}
+  .dual-tabs button{
+    flex:1; font-family:var(--mono); font-size:12px; padding:14px; background:none; border:none;
+    color:var(--slate); cursor:pointer; letter-spacing:0.05em;
+  }
+  .dual-tabs button.active{color:var(--gold); background:rgba(201,162,39,0.06);}
+  .dual-body{padding:26px 24px; font-family:var(--mono); font-size:13px; color:#c9cad1; min-height:220px;}
+  .dual-body .comment{color:var(--slate);}
+  .dual-body .kw{color:var(--teal-bright);}
+  .dual-body .str{color:var(--gold-bright);}
+  .manuscript{display:none; font-family:var(--display); font-size:15px; line-height:1.85; color:var(--paper-dim); font-style:italic;}
+  .manuscript.active{display:block;}
+  .code-view.hidden{display:none;}
+
+  /* SECTIONS */
+  section{padding:90px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(28px,3.4vw,42px);}
+  .section-head p{color:var(--slate); margin-top:16px; font-size:16px;}
+
+  /* SERVICES */
+  .services-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .service-card{background:var(--ink); padding:36px 30px; transition:background 0.25s;}
+  .service-card:hover{background:var(--ink-soft);}
+  .service-card .tag{font-family:var(--mono); font-size:11px; color:var(--teal-bright); letter-spacing:0.1em; text-transform:uppercase;}
+  .service-card h3{font-size:21px; margin:14px 0 12px;}
+  .service-card p{color:var(--slate); font-size:14.5px;}
+  .service-card.ebook{background:linear-gradient(155deg, rgba(201,162,39,0.08), transparent);}
+  .service-card.ebook .tag{color:var(--gold);}
+  @media (max-width:860px){ .services-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .services-grid{grid-template-columns:1fr;} }
+
+  /* PROCESS */
+  .process-band{background:var(--paper); color:var(--ink);}
+  .process-band .section-head p{color:#5b5d68;}
+  .process-row{display:grid; grid-template-columns:repeat(4,1fr); gap:32px;}
+  .process-step .stage{font-family:var(--mono); font-size:12px; color:var(--teal); letter-spacing:0.1em;}
+  .process-step h3{font-size:19px; margin:10px 0 8px; color:var(--ink);}
+  .process-step p{font-size:14px; color:#5b5d68;}
+  @media (max-width:760px){ .process-row{grid-template-columns:1fr 1fr; row-gap:40px;} }
+  @media (max-width:480px){ .process-row{grid-template-columns:1fr;} }
+
+  /* PRICING */
+  .pricing-tabs{display:flex; gap:10px; margin-bottom:44px; flex-wrap:wrap;}
+  .pt-btn{
+    font-family:var(--mono); font-size:12.5px; padding:10px 18px; border:1px solid var(--line);
+    border-radius:20px; background:none; color:var(--slate); cursor:pointer; transition:all 0.2s;
+  }
+  .pt-btn.active{border-color:var(--gold); color:var(--gold);}
+  .pricing-grid{display:none; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .pricing-grid.active{display:grid;}
+  @media (max-width:860px){ .pricing-grid.active{grid-template-columns:1fr; max-width:420px;} }
+  .price-card{
+    border:1px solid var(--line); border-radius:8px; padding:32px 28px; position:relative;
+    transition:border-color 0.2s;
+  }
+  .price-card:hover{border-color:var(--gold);}
+  .price-card.featured{border-color:var(--gold); background:rgba(201,162,39,0.05);}
+  .price-card .badge{
+    position:absolute; top:-11px; right:24px; background:var(--gold); color:var(--ink);
+    font-family:var(--mono); font-size:10.5px; padding:4px 10px; border-radius:3px; letter-spacing:0.05em;
+  }
+  .price-card h3{font-size:20px; margin-bottom:6px;}
+  .price-card .amount{font-family:var(--display); font-size:34px; color:var(--gold); margin:14px 0 18px;}
+  .price-card .amount sup{font-size:15px; font-family:var(--body); color:var(--slate);}
+  .price-card ul li{font-size:14px; color:var(--paper-dim); padding:7px 0; border-top:1px solid var(--line);}
+  .price-card ul li:first-child{border-top:none;}
+  .price-card ul li::before{content:"—  ";  color:var(--gold);}
+  .price-card .btn{width:100%; justify-content:center; margin-top:22px;}
+
+  /* TESTIMONIALS */
+  .testi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  .testi-card{border-left:2px solid var(--gold); padding-left:22px;}
+  .testi-card p{font-family:var(--display); font-style:italic; font-size:16.5px; color:var(--paper-dim); line-height:1.6;}
+  .testi-card .who{font-family:var(--mono); font-size:12.5px; color:var(--slate); margin-top:16px;}
+  @media (max-width:860px){ .testi-grid{grid-template-columns:1fr; gap:36px;} }
+
+  /* CONTACT */
+  .contact-band{background:var(--paper); color:var(--ink);}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px;}
+  .contact-band .section-head p{color:#5b5d68;}
+  .contact-info .row{display:flex; gap:14px; margin-bottom:20px; font-size:15px;}
+  .contact-info .lbl{font-family:var(--mono); font-size:11px; color:var(--teal); letter-spacing:0.08em; text-transform:uppercase; min-width:90px;}
+  form{display:flex; flex-direction:column; gap:16px;}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  input, select, textarea{
+    font-family:var(--body); font-size:14.5px; padding:14px 16px; border:1px solid rgba(18,19,26,0.18);
+    background:var(--white); color:var(--ink); border-radius:4px; width:100%;
+  }
+  input:focus, select:focus, textarea:focus{outline:2px solid var(--teal); outline-offset:1px;}
+  textarea{resize:vertical; min-height:110px;}
+  form .btn-primary{align-self:flex-start;}
+  @media (max-width:760px){ .contact-grid{grid-template-columns:1fr;} .field-row{grid-template-columns:1fr;} }
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--line); padding:50px 0 36px;}
+  .foot-grid{display:flex; justify-content:space-between; flex-wrap:wrap; gap:32px; margin-bottom:40px;}
+  .foot-brand p{color:var(--slate); font-size:14px; max-width:32ch; margin-top:12px;}
+  .foot-cols{display:flex; gap:64px; flex-wrap:wrap;}
+  .foot-col h4{font-family:var(--mono); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--slate); margin-bottom:14px; font-weight:500;}
+  .foot-col a{display:block; font-size:14px; padding:6px 0; opacity:0.85;}
+  .foot-col a:hover{color:var(--gold);}
+  .foot-bottom{display:flex; justify-content:space-between; font-size:12.5px; color:var(--slate); flex-wrap:wrap; gap:10px; font-family:var(--mono);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">SidVerse<span>Media</span></div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#ebooks">Ebooks</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#work">Work</a>
+    </div>
+    <a href="#contact" class="nav-cta desktop-only">Start a project</a>
+    <button class="burger" id="burgerBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services">Services</a>
+    <a href="#ebooks">Ebooks</a>
+    <a href="#process">Process</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Start a project</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Software · Web · Ebooks</div>
+      <h1>We write the <em>code</em><br>and the <em>page</em>.</h1>
+      <p class="lede">SidVerseMedia builds websites and software the same way we craft a manuscript for print — line by line, with a finished product you're proud to put your name on.</p>
+      <div class="hero-cta-row">
+        <a href="#contact" class="btn btn-primary">Start a project →</a>
+        <a href="#pricing" class="btn btn-ghost">See pricing</a>
+      </div>
+    </div>
+    <div class="dual-panel">
+      <div class="dual-tabs">
+        <button class="active" id="tabCode" onclick="showTab('code')">index.js</button>
+        <button id="tabBook" onclick="showTab('book')">chapter_one.txt</button>
+      </div>
+      <div class="dual-body">
+        <div class="code-view" id="codeView">
+<span class="comment">// deployed to production, 04:12am</span><br>
+<span class="kw">function</span> launch(client) {<br>
+&nbsp;&nbsp;<span class="kw">const</span> site = build(client.brand);<br>
+&nbsp;&nbsp;site.responsive = <span class="str">true</span>;<br>
+&nbsp;&nbsp;site.deploy();<br>
+&nbsp;&nbsp;<span class="kw">return</span> <span class="str">"live"</span>;<br>
+}
+        </div>
+        <div class="manuscript" id="bookView">
+          "The idea had lived in a notebook for three years before it ever touched a keyboard. Now it had a cover, a spine, and a reader on the other side of the world turning its first page."
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="spine"></div></div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What we build</div>
+      <h2>One studio, two crafts.</h2>
+      <p>Websites and software for the businesses you run — ebooks and publishing support for the ideas you're writing down.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="tag">Web</div>
+        <h3>Website Development</h3>
+        <p>Custom-coded, fully responsive sites — from a single-page brand site to a full multi-page platform.</p>
+      </div>
+      <div class="service-card">
+        <div class="tag">Software</div>
+        <h3>Custom Software</h3>
+        <p>Tools, dashboards, and internal systems built around how your business actually works.</p>
+      </div>
+      <div class="service-card">
+        <div class="tag">Mobile</div>
+        <h3>App Development</h3>
+        <p>iOS, Android, and cross-platform apps, designed and shipped by one dedicated team.</p>
+      </div>
+      <div class="service-card ebook" id="ebooks">
+        <div class="tag">Ebooks</div>
+        <h3>Ebook Formatting</h3>
+        <p>Manuscript to Kindle-ready, EPUB, and print-ready files — clean typesetting, front matter, and TOC included.</p>
+      </div>
+      <div class="service-card ebook">
+        <div class="tag">Ebooks</div>
+        <h3>Cover Design</h3>
+        <p>Genre-aware cover design built to hold up as a thumbnail on a store page as well as a full-size print.</p>
+      </div>
+      <div class="service-card ebook">
+        <div class="tag">Ebooks</div>
+        <h3>Publishing Support</h3>
+        <p>Amazon KDP setup, metadata, categories, and launch checklist — we handle the technical side of publishing.</p>
+      </div>
+      <div class="service-card">
+        <div class="tag">Design</div>
+        <h3>Brand & Logo</h3>
+        <p>Identity systems — logo, color, type — built to work across your site, your app, and your ebook covers alike.</p>
+      </div>
+      <div class="service-card">
+        <div class="tag">Growth</div>
+        <h3>Digital Marketing</h3>
+        <p>SEO, social, and paid campaigns built around a launch — for a product, a service, or a book.</p>
+      </div>
+      <div class="service-card">
+        <div class="tag">Commerce</div>
+        <h3>E-Commerce</h3>
+        <p>Storefronts with real inventory, checkout, and — where it fits — a shelf for your published titles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="process-band">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">How it runs</div>
+      <h2>Draft, build, review, ship.</h2>
+      <p>The same four stages, whether we're deploying a codebase or sending a manuscript to print.</p>
+    </div>
+    <div class="process-row">
+      <div class="process-step">
+        <div class="stage">Stage 1</div>
+        <h3>Draft</h3>
+        <p>We map the brief — pages, features, or chapters — before a line of code or copy is final.</p>
+      </div>
+      <div class="process-step">
+        <div class="stage">Stage 2</div>
+        <h3>Build</h3>
+        <p>Design and development run in parallel, with checkpoints so nothing drifts from the brief.</p>
+      </div>
+      <div class="process-step">
+        <div class="stage">Stage 3</div>
+        <h3>Review</h3>
+        <p>You proof it — on desktop, on mobile, on an e-reader — and we revise until it's right.</p>
+      </div>
+      <div class="process-step">
+        <div class="stage">Stage 4</div>
+        <h3>Ship</h3>
+        <p>Deployed, published, or both — with the files and access handed fully over to you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Pricing</div>
+      <h2>Packages for both crafts.</h2>
+      <p>Fixed-scope packages to start — every project can be scaled up from here.</p>
+    </div>
+    <div class="pricing-tabs">
+      <button class="pt-btn active" onclick="showPricing('web', this)">Websites</button>
+      <button class="pt-btn" onclick="showPricing('ebook', this)">Ebooks</button>
+      <button class="pt-btn" onclick="showPricing('app', this)">Apps & Software</button>
+    </div>
+
+    <div class="pricing-grid active" id="grid-web">
+      <div class="price-card">
+        <h3>Starter Site</h3>
+        <div class="amount">$449</div>
+        <ul>
+          <li>Up to 3 pages</li>
+          <li>Fully responsive build</li>
+          <li>Contact form</li>
+          <li>48–72hr turnaround</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Order now</a>
+      </div>
+      <div class="price-card featured">
+        <div class="badge">Most popular</div>
+        <h3>Standard Site</h3>
+        <div class="amount">$949</div>
+        <ul>
+          <li>Up to 5 pages</li>
+          <li>Fully responsive build</li>
+          <li>CMS / admin panel</li>
+          <li>SEO-friendly sitemap</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Order now</a>
+      </div>
+      <div class="price-card">
+        <h3>Professional Site</h3>
+        <div class="amount">$1,449</div>
+        <ul>
+          <li>Up to 10 pages</li>
+          <li>Custom forms & lead capture</li>
+          <li>Booking/reservation tool</li>
+          <li>Full CMS support</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Order now</a>
+      </div>
+    </div>
+
+    <div class="pricing-grid" id="grid-ebook">
+      <div class="price-card">
+        <h3>Format Only</h3>
+        <div class="amount">$149</div>
+        <ul>
+          <li>Kindle (EPUB/MOBI) + PDF</li>
+          <li>TOC & front matter</li>
+          <li>One round of revisions</li>
+          <li>5-day turnaround</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Order now</a>
+      </div>
+      <div class="price-card featured">
+        <div class="badge">Most popular</div>
+        <h3>Format + Cover</h3>
+        <div class="amount">$349</div>
+        <ul>
+          <li>Everything in Format Only</li>
+          <li>Custom cover design, 3 concepts</li>
+          <li>Print-ready file (KDP paperback)</li>
+          <li>Unlimited cover revisions</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Order now</a>
+      </div>
+      <div class="price-card">
+        <h3>Full Publishing</h3>
+        <div class="amount">$699</div>
+        <ul>
+          <li>Everything in Format + Cover</li>
+          <li>KDP account setup & metadata</li>
+          <li>Category & keyword research</li>
+          <li>Launch-day checklist</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Order now</a>
+      </div>
+    </div>
+
+    <div class="pricing-grid" id="grid-app">
+      <div class="price-card">
+        <h3>MVP Build</h3>
+        <div class="amount">$2,449</div>
+        <ul>
+          <li>Single platform (iOS or Android)</li>
+          <li>Core feature set</li>
+          <li>Backend + database</li>
+          <li>App store submission</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Order now</a>
+      </div>
+      <div class="price-card featured">
+        <div class="badge">Most popular</div>
+        <h3>Cross-Platform</h3>
+        <div class="amount">$4,949</div>
+        <ul>
+          <li>iOS + Android from one codebase</li>
+          <li>Custom UI/UX design</li>
+          <li>Admin dashboard</li>
+          <li>3 months of support</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Order now</a>
+      </div>
+      <div class="price-card">
+        <h3>Custom Platform</h3>
+        <div class="amount">$7,949+</div>
+        <ul>
+          <li>Full custom software system</li>
+          <li>Integrations & automation</li>
+          <li>Dedicated dev team</li>
+          <li>Ongoing maintenance plan</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Order now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Case studies</div>
+      <h2>Recent work.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <p>"SidVerseMedia turned three years of notes into a finished, published book in six weeks — cover included."</p>
+        <div class="who">— Independent author, self-published memoir</div>
+      </div>
+      <div class="testi-card">
+        <p>"They rebuilt our booking site from scratch. Fully responsive, and the client dashboard alone paid for itself."</p>
+        <div class="who">— Founder, logistics startup</div>
+      </div>
+      <div class="testi-card">
+        <p>"Fast, clear communication, and the app shipped to both stores ahead of schedule."</p>
+        <div class="who">— Product lead, fitness app</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-band" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="section-head" style="margin-bottom:32px;">
+        <div class="eyebrow">Get in touch</div>
+        <h2>Start your project.</h2>
+        <p>Tell us what you're building — a site, an app, or a book — and we'll follow up within one business day.</p>
+      </div>
+      <div class="contact-info">
+        <div class="row"><span class="lbl">Email</span><span>info@sidversemedia.com</span></div>
+        <div class="row"><span class="lbl">Phone</span><span>+1 (000) 000-0000</span></div>
+        <div class="row"><span class="lbl">Hours</span><span>Mon – Fri, 9:00 – 18:30</span></div>
+      </div>
+    </div>
+    <form onsubmit="event.preventDefault(); alert('Thanks — we will be in touch soon.');">
+      <div class="field-row">
+        <input type="text" placeholder="Full name" required>
+        <input type="email" placeholder="Email address" required>
+      </div>
+      <select required>
+        <option value="" disabled selected>Which service do you need?</option>
+        <option>Website Design</option>
+        <option>Custom Software</option>
+        <option>Mobile App Development</option>
+        <option>Ebook Formatting & Cover Design</option>
+        <option>Ebook Publishing Support</option>
+        <option>Digital Marketing</option>
+      </select>
+      <textarea placeholder="Tell us about your project"></textarea>
+      <button type="submit" class="btn btn-primary">Submit request →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo">SidVerse<span>Media</span></div>
+        <p>A studio building websites, software, and published books — one careful line at a time.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>Services</h4>
+          <a href="#services">Web Development</a>
+          <a href="#ebooks">Ebook Formatting</a>
+          <a href="#services">App Development</a>
+        </div>
+        <div class="foot-col">
+          <h4>Studio</h4>
+          <a href="#process">Process</a>
+          <a href="#work">Work</a>
+          <a href="#pricing">Pricing</a>
+        </div>
+        <div class="foot-col">
+          <h4>Contact</h4>
+          <a href="#contact">Start a project</a>
+          <a href="mailto:info@sidversemedia.com">Email us</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 SidVerseMedia. All rights reserved.</span>
+      <span>Built responsive, top to bottom.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile menu
+  const burger = document.getElementById('burgerBtn');
+  const menu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  // hero dual-panel tabs
+  function showTab(which){
+    const codeView = document.getElementById('codeView');
+    const bookView = document.getElementById('bookView');
+    const tabCode = document.getElementById('tabCode');
+    const tabBook = document.getElementById('tabBook');
+    if(which === 'code'){
+      codeView.classList.remove('hidden');
+      bookView.classList.remove('active');
+      tabCode.classList.add('active'); tabBook.classList.remove('active');
+    } else {
+      codeView.classList.add('hidden');
+      bookView.classList.add('active');
+      tabBook.classList.add('active'); tabCode.classList.remove('active');
+    }
+  }
+
+  // pricing tabs
+  function showPricing(which, btn){
+    document.querySelectorAll('.pricing-grid').forEach(g => g.classList.remove('active'));
+    document.getElementById('grid-' + which).classList.add('active');
+    document.querySelectorAll('.pt-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
